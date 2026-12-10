@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="firebase-config.js"></script>
-<script>(function(){try{var m=document.querySelector('meta[name="viewport"]'),w=Math.min(screen.width,screen.height);if(m&&w&&w<600)m.setAttribute("content","width="+Math.round(w/0.8)+",viewport-fit=cover")}catch(e){}})();</script>
+
 <title>LVR ASSETS</title>
 <style>
 :root{color-scheme:dark;--bg:#0a0a0a;--card:#141414;--ink:#ffffff;--mute:#9a9a9a;--line:#2e2e2e;--brand:#e6e6e6;--accent:#e6e6e6;--tint:#1c1c1c;
@@ -553,6 +553,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 .dock{position:relative;left:auto;right:auto;bottom:auto;transform:none;margin:8px auto 34px;border-radius:24px;z-index:1}
 .fpad{height:6px}
 .toast{bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+
+/* ===== normal mobile sizing (Galaxy S24 etc.) ===== */
+.tabbar{width:min(84%,360px);max-width:360px;padding:5px;border-radius:28px;margin:24px auto 32px}
+.tabbar .tab{height:50px;border-radius:23px;gap:3px}
+.tabbar .tab svg.i{width:22px;height:22px}
+.tabbar .tab span{font-size:10.5px}
+.tabbar .tab.ok::after,.tabbar .tab.pend::after{top:6px;right:calc(50% - 20px);width:8px;height:8px}
+.dock{width:min(92%,380px);padding:8px 10px 10px;border-radius:28px;margin:10px auto 36px}
+.dock .in{gap:10px}
+.ds{font-size:11.5px;margin:0 auto 6px}
+.dock .save,.save{height:48px;font-size:16px}
+.dock .save svg,.save svg{width:20px;height:20px}
+.dock .tr,.tr{width:48px;height:48px}
+.dock .tr svg,.tr svg{width:20px;height:20px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#141414"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LVR ASSETS"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
@@ -1013,11 +1027,11 @@ var sx=null,sy=0,t0=0,sw=false,drag=false,fw=app.querySelector(".fw");
 function snap(){if(!fw)return;fw.style.transition="transform .25s ease,opacity .25s";fw.style.transform="";fw.style.opacity=""}
 app.ontouchstart=function(e){if(sw)return;var t=e.target;if(t.closest&&t.closest("input,textarea,.mrow")){sx=null;return}var p=e.touches[0];sx=p.clientX;sy=p.clientY;t0=Date.now();drag=false;if(fw)fw.style.transition="none"};
 app.ontouchmove=function(e){if(sx==null||sw||!fw)return;var p=e.touches[0],dx=p.clientX-sx,dy=p.clientY-sy;if(!drag){if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.6)drag=true;else return}
-var ni=ci+(dx>0?1:-1),edge=ni<0||ni>=f.files.length,k=edge?.25:.7,mx=Math.max(-160,Math.min(160,dx*k));
+var ni=ci+(dx>0?-1:1),edge=ni<0||ni>=f.files.length,k=edge?.25:.7,mx=Math.max(-160,Math.min(160,dx*k));
 fw.style.transform="perspective(900px) translateX("+mx+"px) rotateY("+(mx/5)+"deg)";fw.style.opacity=String(1-Math.min(Math.abs(mx)/260,.5))};
 app.ontouchcancel=function(){sx=null;drag=false;snap()};
 app.ontouchend=function(e){if(sx==null||sw)return;var p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;sx=null;var was=drag;drag=false;
-if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<800){var d=dx>0?1:-1,ni=ci+(dx>0?1:-1);if(ni<0||ni>=f.files.length){snap();toast(dx>0?"This is the last one":"This is the first one");return}
+if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<800){var d=dx>0?1:-1,ni=ci+(dx>0?-1:1);if(ni<0||ni>=f.files.length){snap();toast(dx>0?"This is the first one":"This is the last one");return}
 sw=true;collect();fw.style.transition="transform .22s ease-in,opacity .22s ease-in";fw.style.transform="perspective(900px) translateX("+(d*130)+"px) rotateY("+(d*38)+"deg)";fw.style.opacity="0";
 setTimeout(function(){sw=false;file(ni,false,d)},210)}
 else if(was)snap()};
